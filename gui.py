@@ -19,10 +19,6 @@ import combine_reports
 import pdf_report
 
 
-# --------------------------------------------------
-# Create folders if they do not exist
-# --------------------------------------------------
-
 os.makedirs("reports", exist_ok=True)
 os.makedirs("logs", exist_ok=True)
 
@@ -34,11 +30,6 @@ root.geometry("900x650")
 root.configure(bg="#ecf0f1")
 root.resizable(False, False)
 
-
-# --------------------------------------------------
-# Title
-# --------------------------------------------------
-
 title = tk.Label(
     root,
     text="CyberRecon Security Assessment Tool",
@@ -48,11 +39,6 @@ title = tk.Label(
 )
 
 title.pack(pady=20)
-
-
-# --------------------------------------------------
-# Target Label
-# --------------------------------------------------
 
 label = tk.Label(
     root,
@@ -64,11 +50,6 @@ label = tk.Label(
 
 label.pack()
 
-
-# --------------------------------------------------
-# Target Entry
-# --------------------------------------------------
-
 target_entry = tk.Entry(
     root,
     width=45,
@@ -76,11 +57,6 @@ target_entry = tk.Entry(
 )
 
 target_entry.pack(pady=10)
-
-
-# --------------------------------------------------
-# Progress Bar
-# --------------------------------------------------
 
 progress = ttk.Progressbar(
     root,
@@ -92,11 +68,6 @@ progress = ttk.Progressbar(
 
 progress.pack(pady=10)
 
-
-# --------------------------------------------------
-# Status Label
-# --------------------------------------------------
-
 status = tk.Label(
     root,
     text="Status : Waiting...",
@@ -106,11 +77,6 @@ status = tk.Label(
 )
 
 status.pack()
-
-
-# --------------------------------------------------
-# Output Console
-# --------------------------------------------------
 
 output = tk.Text(
     root,
@@ -129,11 +95,6 @@ output.pack(pady=15)
 def log(text):
     output.insert(tk.END, text + "\n")
     output.see(tk.END)
-
-
-# --------------------------------------------------
-# Main Scan Function
-# --------------------------------------------------
 
 def run_scan():
 
@@ -164,9 +125,6 @@ def run_scan():
         log("CyberRecon Security Assessment Started")
         log("=" * 60)
         log("")
-
-        # ---------------- Nmap ----------------
-
         log("[1/3] Running Nmap Scan...")
         scanner.start_scan(target)
 
@@ -174,9 +132,6 @@ def run_scan():
         root.update_idletasks()
 
         log("✓ Nmap Scan Completed\n")
-
-        # ---------------- WHOIS ----------------
-
         log("[2/3] Running WHOIS Lookup...")
         whoislookup.get_whois(target)
 
@@ -184,8 +139,6 @@ def run_scan():
         root.update_idletasks()
 
         log("✓ WHOIS Lookup Completed\n")
-
-        # ---------------- Nikto ----------------
 
         log("[3/3] Running Nikto Scan...")
         nikto_scan.run_nikto(target)
@@ -195,8 +148,7 @@ def run_scan():
 
         log("✓ Nikto Scan Completed\n")
 
-        # ---------------- Reports ----------------
-
+      
         combine_reports.combine()
 
         pdf_report.generate_pdf()
@@ -243,11 +195,6 @@ def run_scan():
 
         start_button.config(state="normal")
 
-
-# --------------------------------------------------
-# Start Thread
-# --------------------------------------------------
-
 def start_scan():
 
     threading.Thread(
@@ -255,10 +202,6 @@ def start_scan():
         daemon=True
     ).start()
 
-
-# --------------------------------------------------
-# Open Files
-# --------------------------------------------------
 
 def open_report():
     os.system("xdg-open reports/final_report.txt")
@@ -271,21 +214,12 @@ def open_pdf():
 def open_logs():
     os.system("xdg-open logs/activity.log")
 
-
-# --------------------------------------------------
-# Buttons Frame
-# --------------------------------------------------
-
 button_frame = tk.Frame(
     root,
     bg="#ecf0f1"
 )
 
 button_frame.pack(pady=15)
-
-# --------------------------------------------------
-# Buttons
-# --------------------------------------------------
 
 start_button = tk.Button(
     button_frame,
@@ -342,11 +276,6 @@ exit_button = tk.Button(
 )
 exit_button.grid(row=0, column=4, padx=10)
 
-
-# --------------------------------------------------
-# Footer
-# --------------------------------------------------
-
 footer = tk.Label(
     root,
     text="Powered by Python • Nmap • WHOIS • Nikto",
@@ -356,10 +285,5 @@ footer = tk.Label(
 )
 
 footer.pack(side="bottom", pady=15)
-
-
-# --------------------------------------------------
-# Start GUI
-# --------------------------------------------------
 
 root.mainloop()

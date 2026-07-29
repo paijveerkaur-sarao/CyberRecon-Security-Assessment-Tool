@@ -1,0 +1,102 @@
+======================================================================
+CYBERRECON FINAL SECURITY REPORT
+======================================================================
+
+Generated : 29-07-2026 16:09:29
+
+Overall Risk : LOW
+
+Project : CyberRecon Security Assessment Tool
+Developer : MCA Final Year Student
+Modules : Nmap | WHOIS | Nikto
+
+======================================================================
+reports/nmap_report.txt
+======================================================================
+
+============================================================
+CyberRecon Security Assessment Report
+============================================================
+
+Date : 29-07-2026
+Time : 16:08:39
+Target : 192.168.1.1
+
+============================================================
+NMAP REPORT
+============================================================
+
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-07-29 16:08 +0530
+Nmap scan report for 192.168.1.1
+Host is up (0.0029s latency).
+All 100 scanned ports on 192.168.1.1 are in ignored states.
+Not shown: 100 filtered tcp ports (no-response)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 2.75 seconds
+
+
+======================================================================
+reports/whois_report.txt
+======================================================================
+
+============================================================
+CyberRecon Security Assessment Report
+============================================================
+
+Date : 29-07-2026
+Time : 16:08:42
+Target : 192.168.1.1
+
+============================================================
+WHOIS REPORT
+============================================================
+
+{
+  "domain_name": null,
+  "registrar": null,
+  "registrar_url": null,
+  "reseller": null,
+  "whois_server": null,
+  "referral_url": null,
+  "updated_date": null,
+  "creation_date": null,
+  "expiration_date": null,
+  "name_servers": null,
+  "status": null,
+  "emails": null,
+  "dnssec": null,
+  "name": null,
+  "org": null,
+  "address": null,
+  "city": null,
+  "state": null,
+  "registrant_postal_code": null,
+  "country": null,
+  "tech_name": null,
+  "tech_org": null,
+  "admin_name": null,
+  "admin_org": null
+}
+
+======================================================================
+reports/nikto_report.txt
+======================================================================
+
+============================================================
+CyberRecon Security Assessment Report
+============================================================
+
+Date : 29-07-2026
+Time : 16:09:06
+Target : http://192.168.1.1
+
+============================================================
+NIKTO REPORT
+============================================================
+
+- Nikto v2.6.0
+---------------------------------------------------------------------------
++ [FAIL] Unable to connect to 192.168.1.1:80.
+
+

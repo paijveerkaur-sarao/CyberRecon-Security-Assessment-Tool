@@ -1,0 +1,10 @@
+def generate_summary(target):
+    print("\n========================")
+    print("SCAN SUMMARY")
+    print("========================")
+    print(f"Target : {target}")
+    print("Modules Executed:")
+    print("1. Nmap")
+    print("2. WHOIS")
+    print("3. Nikto")
+    print("\nReports saved in reports/ folder.")

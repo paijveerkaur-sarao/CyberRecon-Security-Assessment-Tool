@@ -125,6 +125,7 @@ def run_scan():
         log("CyberRecon Security Assessment Started")
         log("=" * 60)
         log("")
+
         log("[1/3] Running Nmap Scan...")
         scanner.start_scan(target)
 
@@ -132,6 +133,7 @@ def run_scan():
         root.update_idletasks()
 
         log("✓ Nmap Scan Completed\n")
+
         log("[2/3] Running WHOIS Lookup...")
         whoislookup.get_whois(target)
 
@@ -148,9 +150,7 @@ def run_scan():
 
         log("✓ Nikto Scan Completed\n")
 
-      
         combine_reports.combine()
-
         pdf_report.generate_pdf()
 
         progress["value"] = 100
@@ -194,14 +194,8 @@ def run_scan():
     finally:
 
         start_button.config(state="normal")
-
 def start_scan():
-
-    threading.Thread(
-        target=run_scan,
-        daemon=True
-    ).start()
-
+    run_scan()
 
 def open_report():
     os.system("xdg-open reports/final_report.txt")
